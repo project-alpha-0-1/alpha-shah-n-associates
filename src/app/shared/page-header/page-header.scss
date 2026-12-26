@@ -1,0 +1,45 @@
+@use '../../../styles/mixins' as *;
+
+header {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.copy {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+h1 {
+  max-width: 48rem;
+}
+
+// Decorative, so small screens skip it and get to the content sooner.
+app-courthouse-illustration {
+  display: none;
+}
+
+@include from($desktop) {
+  .illustrated {
+    display: grid;
+    align-items: center;
+    min-height: 21rem;
+
+    .copy {
+      width: 50%;
+      padding-right: 2.5rem;
+    }
+
+    app-courthouse-illustration {
+      // Full-size artwork cropped from the bottom, so the roof and scales stay visible.
+      position: absolute;
+      top: -3vw;
+      right: 0;
+      width: 50%;
+      height: max(40vw, 100% + 3vw);
+      display: block;
+    }
+  }
+}

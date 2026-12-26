@@ -11,6 +11,7 @@ import { Icon } from '../icon/icon';
       @for (area of areas(); track area.slug) {
         <li>
           <app-icon [name]="area.icon" />
+          <app-icon class="arrow" name="arrow" />
           <h3>
             <a [routerLink]="['/practice-areas', area.slug]">{{ area.title }}</a>
           </h3>

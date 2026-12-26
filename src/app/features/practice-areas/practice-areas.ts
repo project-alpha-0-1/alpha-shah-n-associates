@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FAQS } from '../../core/data/faqs.data';
 import { MAIN_PRACTICE_AREAS, OTHER_PRACTICE_AREAS } from '../../core/data/practice-areas.data';
 import { FaqList } from '../../shared/faq-list/faq-list';
@@ -7,14 +8,21 @@ import { PracticeAreaList } from '../../shared/practice-area-list/practice-area-
 
 @Component({
   selector: 'app-practice-areas',
-  imports: [FaqList, PageHeader, PracticeAreaList],
+  imports: [RouterLink, FaqList, PageHeader, PracticeAreaList],
   template: `
     <app-page-header
+      illustrated
       heading="Practice areas"
       intro="Civil, property and land revenue matters are the main work of the firm."
-    />
-    <section class="section">
+    >
+      <a class="button button--primary" routerLink="/contact">Request a consultation</a>
+    </app-page-header>
+    <section class="section main-areas">
       <div class="container">
+        <div class="section-heading">
+          <h2>Main practice areas</h2>
+          <p class="lead">Choose an area to see the matters handled and the papers to bring.</p>
+        </div>
         <app-practice-area-list [areas]="mainAreas" />
       </div>
     </section>
@@ -32,6 +40,10 @@ import { PracticeAreaList } from '../../shared/practice-area-list/practice-area-
     </section>
   `,
   styles: `
+    .main-areas {
+      padding-top: clamp(2.5rem, 5vw, 4rem);
+    }
+
     .two-columns {
       --list-accent: var(--color-accent);
       --list-columns: 2;

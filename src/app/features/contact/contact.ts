@@ -8,6 +8,7 @@ import { PageHeader } from '../../shared/page-header/page-header';
   imports: [ContactDetails, EnquiryForm, PageHeader],
   template: `
     <app-page-header
+      illustrated
       heading="Contact the office"
       intro="Call during office hours, or send a short outline and the office will reply with a time."
     />

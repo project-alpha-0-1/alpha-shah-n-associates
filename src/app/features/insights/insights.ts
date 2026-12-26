@@ -8,6 +8,7 @@ import { PageHeader } from '../../shared/page-header/page-header';
   imports: [ArticleList, PageHeader],
   template: `
     <app-page-header
+      illustrated
       heading="Insights"
       intro="Plain-language guides to common legal questions. General information, not legal advice."
     />

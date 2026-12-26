@@ -17,6 +17,16 @@ li {
   position: relative;
   padding-block: 1.75rem 2.25rem;
   border-top: 1px solid rgb(246 176 83 / 45%);
+  transition: border-color 0.2s;
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--list-accent, var(--color-accent-dark));
+
+    .arrow {
+      transform: translateX(0.375rem);
+    }
+  }
 }
 
 app-icon {
@@ -24,6 +34,15 @@ app-icon {
 
   margin-bottom: 1rem;
   color: var(--list-accent, var(--color-accent-dark));
+}
+
+.arrow {
+  --icon-size: 1.5rem;
+
+  position: absolute;
+  top: 2.125rem;
+  right: 0.375rem;
+  transition: transform 0.2s;
 }
 
 h3 {
