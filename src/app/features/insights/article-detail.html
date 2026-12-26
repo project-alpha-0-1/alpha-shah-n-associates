@@ -1,0 +1,37 @@
+<article>
+  <app-page-header [heading]="article().title" [intro]="article().summary">
+    <a class="text-link" routerLink="/insights">All insights</a>
+  </app-page-header>
+
+  <div class="section">
+    <div class="container">
+      <div class="prose">
+        <p class="meta">
+          {{ article().topic }}. Updated
+          <time [attr.datetime]="article().updatedOn">{{
+            article().updatedOn | date: 'd MMMM y'
+          }}</time>
+        </p>
+
+        @for (section of article().sections; track section.heading) {
+          <h2>{{ section.heading }}</h2>
+          @for (paragraph of section.paragraphs; track paragraph) {
+            <p>{{ paragraph }}</p>
+          }
+          @if (section.points; as points) {
+            <ul class="bullets">
+              @for (point of points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          }
+        }
+
+        <p class="note">
+          This guide is general information and may not reflect recent changes or your facts. For
+          advice on your situation, <a routerLink="/contact">contact the office</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</article>

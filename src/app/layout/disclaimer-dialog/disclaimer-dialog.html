@@ -1,0 +1,13 @@
+<dialog #dialog aria-labelledby="disclaimer-title" (cancel)="$event.preventDefault()">
+  <h2 id="disclaimer-title">Before you continue</h2>
+  <p>
+    The rules of the Bar Council of India do not permit advocates to advertise or solicit work. By
+    choosing “I agree”, you confirm that:
+  </p>
+  <ul class="bullets">
+    <li>you are visiting this website of your own accord, to find information;</li>
+    <li>nothing here is an advertisement, an invitation or legal advice;</li>
+    <li>using this website does not create an advocate and client relationship.</li>
+  </ul>
+  <button type="button" class="button button--dark" (click)="accept()">I agree</button>
+</dialog>

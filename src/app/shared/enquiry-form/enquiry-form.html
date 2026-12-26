@@ -1,0 +1,112 @@
+<form [formGroup]="form" (ngSubmit)="submit('whatsapp')" novalidate>
+  <div class="field">
+    <label for="enquiry-name">Name</label>
+    <input
+      id="enquiry-name"
+      type="text"
+      formControlName="name"
+      autocomplete="name"
+      aria-required="true"
+      aria-describedby="enquiry-name-error"
+      [attr.aria-invalid]="hasError('name')"
+    />
+    <p id="enquiry-name-error" class="error" aria-live="polite">
+      @if (hasError('name')) {
+        Enter your name.
+      }
+    </p>
+  </div>
+
+  <div class="field">
+    <label for="enquiry-phone">Phone</label>
+    <input
+      id="enquiry-phone"
+      type="tel"
+      formControlName="phone"
+      autocomplete="tel"
+      aria-required="true"
+      aria-describedby="enquiry-phone-error"
+      [attr.aria-invalid]="hasError('phone')"
+    />
+    <p id="enquiry-phone-error" class="error" aria-live="polite">
+      @if (hasError('phone')) {
+        Enter a phone number with at least 10 digits.
+      }
+    </p>
+  </div>
+
+  <div class="field">
+    <label for="enquiry-email">Email (optional)</label>
+    <input
+      id="enquiry-email"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      aria-describedby="enquiry-email-error"
+      [attr.aria-invalid]="hasError('email')"
+    />
+    <p id="enquiry-email-error" class="error" aria-live="polite">
+      @if (hasError('email')) {
+        Enter a valid email address, or leave this blank.
+      }
+    </p>
+  </div>
+
+  <div class="field">
+    <label for="enquiry-subject">Subject</label>
+    <select
+      id="enquiry-subject"
+      formControlName="subject"
+      aria-required="true"
+      aria-describedby="enquiry-subject-error"
+      [attr.aria-invalid]="hasError('subject')"
+    >
+      <option value="" disabled>Choose a subject</option>
+      @for (subject of subjects; track subject) {
+        <option [value]="subject">{{ subject }}</option>
+      }
+    </select>
+    <p id="enquiry-subject-error" class="error" aria-live="polite">
+      @if (hasError('subject')) {
+        Choose a subject.
+      }
+    </p>
+  </div>
+
+  <div class="field field--wide">
+    <label for="enquiry-message">Short outline (optional)</label>
+    <textarea
+      id="enquiry-message"
+      rows="4"
+      maxlength="600"
+      formControlName="message"
+      aria-describedby="enquiry-message-hint"
+    ></textarea>
+    <p id="enquiry-message-hint" class="hint">Please leave out confidential details for now.</p>
+  </div>
+
+  <div class="actions field--wide">
+    <button type="submit" class="button button--dark">
+      <app-icon name="message" /> Continue in WhatsApp
+    </button>
+    <button type="button" class="button button--outline" (click)="submit('email')">
+      <app-icon name="mail" /> Continue by email
+    </button>
+  </div>
+
+  <p class="hint field--wide" role="status">
+    @switch (openedIn()) {
+      @case ('whatsapp') {
+        WhatsApp should now be open with your message. Press send there to complete your enquiry.
+      }
+      @case ('email') {
+        Your email app should now be open with your message. Press send there to complete your
+        enquiry.
+      }
+      @default {
+        Your message opens in the app you choose, and you press send there. This website does not
+        store it. See the <a routerLink="/privacy-policy">privacy policy</a>.
+      }
+    }
+  </p>
+</form>

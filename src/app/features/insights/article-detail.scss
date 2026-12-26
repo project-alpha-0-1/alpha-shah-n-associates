@@ -1,0 +1,15 @@
+.prose {
+  margin-inline: auto;
+  font-size: 1.125rem;
+}
+
+.meta {
+  color: var(--color-muted);
+}
+
+.note {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--color-stone);
+}

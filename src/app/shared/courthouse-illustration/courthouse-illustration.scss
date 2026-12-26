@@ -1,0 +1,92 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sky {
+  fill: url('#court-sky');
+}
+
+.sun {
+  fill: #f6b053;
+  opacity: 0.95;
+}
+
+.skyline {
+  fill: #5d6462;
+  opacity: 0.6;
+}
+
+.hall {
+  fill: #2d3130;
+}
+
+.door {
+  fill: #b97f35;
+}
+
+.door-line {
+  fill: none;
+  stroke: #2d3130;
+  stroke-width: 3;
+}
+
+.cast {
+  fill: #0a0c0b;
+  opacity: 0.45;
+}
+
+.stone {
+  fill: #eef0ef;
+}
+
+.stone-shade,
+.entablature-shade {
+  fill: #a9b0ae;
+}
+
+.shaft {
+  fill: url('#court-shaft');
+}
+
+.flute {
+  stroke: #868d8b;
+  stroke-width: 2;
+  opacity: 0.5;
+}
+
+.dentil {
+  fill: #868d8b;
+}
+
+.tympanum {
+  fill: #b4bab8;
+}
+
+.roof-shade {
+  fill: #868d8b;
+}
+
+.scales {
+  fill: none;
+  stroke: #1f2221;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.step {
+  fill: #eef0ef;
+}
+
+.step-face {
+  fill: #b4bab8;
+}

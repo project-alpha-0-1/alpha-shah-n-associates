@@ -1,0 +1,22 @@
+:root {
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --font-sans: 'Source Sans 3 Variable', 'Segoe UI', sans-serif;
+
+  --color-ink: #1f2221;
+  --color-muted: #5a605e;
+  --color-surface: #ffffff;
+  --color-stone: #eceeed;
+  --color-line: #d3d6d5;
+  --color-brand: #3a3f3e;
+  --color-brand-deep: #1f2221;
+  --color-accent: #f6b053;
+  --color-accent-dark: #8a5510;
+  --color-on-dark: #f5f6f5;
+  --color-on-dark-muted: #c6cbc9;
+  --color-error: #a3261c;
+
+  --radius: 6px;
+  --gutter: clamp(1.125rem, 5vw, 3rem);
+  --section-space: clamp(3.5rem, 8vw, 6.5rem);
+  --header-height: 4.75rem;
+}

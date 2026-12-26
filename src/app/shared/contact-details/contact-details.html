@@ -1,0 +1,31 @@
+<dl>
+  <div>
+    <dt><app-icon name="pin" /> Office</dt>
+    <dd>
+      <address>
+        @for (line of config.addressLines; track line) {
+          <span>{{ line }}</span>
+        }
+      </address>
+      <a [href]="config.mapsUrl" target="_blank" rel="noopener">Get directions</a>
+    </dd>
+  </div>
+  <div>
+    <dt><app-icon name="phone" /> Phone</dt>
+    <dd>
+      @for (phone of phones; track phone.label) {
+        <a [href]="phone.href">{{ phone.label }}</a>
+      }
+    </dd>
+  </div>
+  <div>
+    <dt><app-icon name="mail" /> Email</dt>
+    <dd>
+      <a [href]="emailHref">{{ config.email }}</a>
+    </dd>
+  </div>
+  <div>
+    <dt><app-icon name="clock" /> Office hours</dt>
+    <dd>{{ config.officeHours }}</dd>
+  </div>
+</dl>

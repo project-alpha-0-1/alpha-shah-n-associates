@@ -1,0 +1,61 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.625rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+
+  &--primary {
+    background: var(--color-accent);
+    color: var(--color-brand-deep);
+
+    &:hover {
+      background: #ffc476;
+    }
+  }
+
+  &--dark {
+    background: var(--color-brand);
+    color: var(--color-on-dark);
+
+    &:hover {
+      background: var(--color-brand-deep);
+    }
+  }
+
+  &--outline {
+    border-color: currentColor;
+    background: transparent;
+
+    &:hover {
+      background: rgb(246 176 83 / 18%);
+    }
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .section--dark & {
+    color: var(--color-accent);
+  }
+}

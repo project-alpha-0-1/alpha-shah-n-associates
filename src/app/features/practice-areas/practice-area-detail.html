@@ -1,0 +1,39 @@
+<app-page-header [heading]="area().title" [intro]="area().summary">
+  <a class="text-link" routerLink="/practice-areas">All practice areas</a>
+</app-page-header>
+
+<section class="section">
+  <div class="container layout">
+    <div class="prose">
+      @for (paragraph of area().overview; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+      <h2>Matters handled</h2>
+      <ul class="bullets">
+        @for (matter of area().matters; track matter) {
+          <li>{{ matter }}</li>
+        }
+      </ul>
+    </div>
+
+    <aside aria-labelledby="documents-title">
+      <h2 id="documents-title">Papers to bring</h2>
+      <ul class="bullets">
+        @for (document of area().documents; track document) {
+          <li>{{ document }}</li>
+        }
+      </ul>
+      <p>Bring what you have. Missing papers can often be obtained later.</p>
+      <a class="button button--dark" routerLink="/contact">Request a consultation</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--stone">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Other practice areas</h2>
+    </div>
+    <app-practice-area-list [areas]="otherAreas()" />
+  </div>
+</section>

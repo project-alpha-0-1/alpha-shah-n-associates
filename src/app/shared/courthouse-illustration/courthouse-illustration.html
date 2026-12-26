@@ -1,0 +1,66 @@
+<svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="court-sky" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#2f3433" />
+      <stop offset="1" stop-color="#99a09e" />
+    </linearGradient>
+    <linearGradient id="court-shaft" x1="0" x2="1">
+      <stop offset="0" stop-color="#fafbfa" />
+      <stop offset="0.55" stop-color="#ccd1cf" />
+      <stop offset="1" stop-color="#7f8684" />
+    </linearGradient>
+  </defs>
+
+  <rect class="sky" width="800" height="640" />
+  <circle class="sun" cx="170" cy="190" r="104" />
+  <path class="skyline" d="M0 640V420h44v-46h58v70h52v-96h40v292zM800 640V390h-50v-50h-46v300z" />
+
+  <rect class="hall" x="76" y="262" width="648" height="292" />
+  <path class="door" d="M370 554V372a30 30 0 0 1 60 0v182z" />
+  <path class="door-line" d="M400 342v212M370 430h60" />
+
+  @for (x of columns; track x) {
+    <g [attr.transform]="'translate(' + x + ' 262)'">
+      <path class="cast" d="M48 14h34v278H48z" />
+      <path class="stone" d="M-6 0h60v12H-6zM-8 280h64v12H-8z" />
+      <path class="stone-shade" d="M36 0h18v12H36zM38 280h18v12H38z" />
+      <path class="shaft" d="M3 12h42l3 268H0z" />
+      @for (flute of flutes; track flute) {
+        <path class="flute" [attr.d]="'M' + flute + ' 18v256'" />
+      }
+    </g>
+  }
+
+  <rect class="stone" x="62" y="214" width="676" height="48" />
+  <rect class="entablature-shade" x="62" y="246" width="676" height="16" />
+  @for (x of dentils; track x) {
+    <rect class="dentil" [attr.x]="x" y="238" width="12" height="10" />
+  }
+
+  <path class="stone" d="M400 70 758 214H42z" />
+  <path class="tympanum" d="M400 98 676 206H124z" />
+  <path class="roof-shade" d="M400 70 758 214h-82L400 98z" />
+  <path
+    class="scales"
+    d="M400 122v70M380 194h40M350 138h100M362 138l-16 32h32zM438 138l-16 32h32zM346 170a16 10 0 0 0 32 0M422 170a16 10 0 0 0 32 0"
+  />
+
+  @for (step of steps; track step) {
+    <g [attr.transform]="'translate(0 ' + (554 + step * 22) + ')'">
+      <rect
+        class="step"
+        [attr.x]="56 - step * 26"
+        [attr.width]="688 + step * 52"
+        y="0"
+        height="22"
+      />
+      <rect
+        class="step-face"
+        [attr.x]="56 - step * 26"
+        [attr.width]="688 + step * 52"
+        y="7"
+        height="15"
+      />
+    </g>
+  }
+</svg>

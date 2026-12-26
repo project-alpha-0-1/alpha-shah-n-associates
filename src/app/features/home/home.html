@@ -1,0 +1,100 @@
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Civil, property and land revenue advocates in {{ config.city }}</h1>
+    <p>
+      {{ config.firmName }} represents clients in land and property matters, from the Tahsildar's
+      office to the Bombay High Court.
+    </p>
+    <div class="hero-actions">
+      <a class="button button--primary" routerLink="/contact">Request a consultation</a>
+      <a class="button button--outline" [href]="phoneHref"><app-icon name="phone" /> Call office</a>
+    </div>
+  </div>
+  <app-courthouse-illustration />
+</section>
+
+<section class="section">
+  <div class="container split">
+    <img
+      class="logo"
+      src="images/logo-full.png"
+      width="854"
+      height="736"
+      [alt]="config.firmName + ', ' + config.descriptor"
+    />
+    <div class="intro">
+      <h2>Land disputes begin in the records. So do we.</h2>
+      <p class="lead">
+        A land dispute can involve a civil court, a revenue officer and the land records office, all
+        for the same plot. We handle each of them, so your case is argued from one consistent set of
+        facts.
+      </p>
+      <dl>
+        <div>
+          <dt>Experience</dt>
+          <dd>{{ config.experience }}</dd>
+        </div>
+        <div>
+          <dt>Bar Council registration</dt>
+          <dd>{{ config.registrationNumber }}</dd>
+        </div>
+        <div>
+          <dt>Member of</dt>
+          <dd>{{ config.membership }}</dd>
+        </div>
+      </dl>
+      <a class="text-link" routerLink="/about">About the firm <app-icon name="arrow" /></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark practice">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Main practice areas</h2>
+      <p class="lead">Choose an area to see the matters handled and the papers to bring.</p>
+    </div>
+    <app-practice-area-list [areas]="mainAreas" />
+    <p class="also">
+      We also handle:
+      @for (area of otherAreas; track area.slug) {
+        <a class="text-link" [routerLink]="['/practice-areas', area.slug]">{{ area.title }}</a>
+      }
+    </p>
+  </div>
+</section>
+
+<section class="section section--stone">
+  <div class="container">
+    <div class="section-heading">
+      <h2>How a consultation works</h2>
+    </div>
+    <ol class="steps">
+      @for (step of steps; track step.title) {
+        <li>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="aside">
+      <h2>Guides to common legal questions</h2>
+      <a class="text-link" routerLink="/insights">All insights <app-icon name="arrow" /></a>
+    </div>
+    <app-article-list [articles]="articles" />
+  </div>
+</section>
+
+<section class="section section--stone">
+  <div class="container split">
+    <h2>Questions people ask first</h2>
+    <app-faq-list [faqs]="faqs" />
+  </div>
+</section>
+
+<app-contact-section />

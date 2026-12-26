@@ -1,0 +1,8 @@
+@mixin from($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+$tablet: 44rem;
+$desktop: 64rem;

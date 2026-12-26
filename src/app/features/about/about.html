@@ -1,0 +1,78 @@
+<app-page-header [heading]="'About ' + config.firmName" [intro]="intro" />
+
+<section class="section">
+  <div class="container split">
+    <dl class="profile">
+      <div>
+        <dt>Advocates</dt>
+        @for (advocate of config.advocates; track advocate.name) {
+          <dd>
+            {{ advocate.name }}<span>{{ advocate.designation }}</span>
+          </dd>
+        }
+      </div>
+      <div>
+        <dt>Bar Council registration no.</dt>
+        <dd>{{ config.registrationNumber }}</dd>
+      </div>
+      <div>
+        <dt>Qualification</dt>
+        <dd>{{ config.qualifications }}</dd>
+      </div>
+      <div>
+        <dt>Experience</dt>
+        <dd>{{ config.experience }}</dd>
+      </div>
+      <div>
+        <dt>Member of</dt>
+        <dd>{{ config.membership }}</dd>
+      </div>
+    </dl>
+
+    <div class="prose">
+      <h2>About the practice</h2>
+      <p class="lead">
+        {{ config.firmName }} is an advocates' office at Kalyan Naka, {{ config.city }}, with a
+        focus on civil, property and land revenue matters.
+      </p>
+      <p>
+        The work covers civil suits, revenue cases, title clearance, land measurement and tenanted
+        land. The office also takes up criminal, family and consumer matters.
+      </p>
+      <p>
+        Each matter is prepared from its documents upward: the record is organised, the timeline is
+        checked, and the arguments are tested before they are made in court.
+      </p>
+      <h2>Courts and authorities</h2>
+      <ul class="bullets">
+        @for (court of config.courts; track court) {
+          <li>{{ court }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--stone">
+  <div class="container">
+    <div class="section-heading">
+      <h2>What you can expect</h2>
+    </div>
+    <ul class="principles">
+      <li>
+        <h3>Plain language</h3>
+        <p>Legal terms are explained, and important advice is given in words you can act on.</p>
+      </li>
+      <li>
+        <h3>An honest view</h3>
+        <p>You hear the weak points of a case as well as the strong ones. No result is promised.</p>
+      </li>
+      <li>
+        <h3>Confidentiality</h3>
+        <p>What you share with your advocate is treated as private and handled with care.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<app-contact-section />

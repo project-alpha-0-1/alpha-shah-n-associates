@@ -1,0 +1,52 @@
+<footer>
+  <div class="container columns">
+    <section class="identity">
+      <img src="images/logo-emblem-on-dark.png" width="652" height="582" alt="" loading="lazy" />
+      <h2>{{ config.firmName }}</h2>
+      <p>
+        @for (advocate of config.advocates; track advocate.name) {
+          <span>{{ advocate.name }}</span>
+        }
+      </p>
+      <p>Bar Council registration no. {{ config.registrationNumber }}</p>
+    </section>
+
+    <nav aria-label="Footer">
+      <h2>Overview</h2>
+      <ul>
+        @for (item of mainNav; track item.path) {
+          <li>
+            <a [routerLink]="item.path">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label="Practice areas">
+      <h2>Practice areas</h2>
+      <ul>
+        @for (area of practiceAreas; track area.slug) {
+          <li>
+            <a [routerLink]="['/practice-areas', area.slug]">{{ area.title }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <section>
+      <h2>Contact</h2>
+      <app-contact-details />
+    </section>
+  </div>
+
+  <div class="container legal">
+    <p>© {{ year }} {{ config.firmName }}</p>
+    <ul>
+      @for (item of legalNav; track item.path) {
+        <li>
+          <a [routerLink]="item.path">{{ item.label }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+</footer>

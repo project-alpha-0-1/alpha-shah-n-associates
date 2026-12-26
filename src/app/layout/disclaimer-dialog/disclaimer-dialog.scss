@@ -1,0 +1,25 @@
+dialog {
+  width: min(36rem, 100% - 2rem);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--color-ink);
+
+  &::backdrop {
+    background: rgb(20 22 21 / 78%);
+  }
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+p,
+ul {
+  margin-block: 1rem;
+}
+
+.button {
+  width: 100%;
+  margin-top: 0.5rem;
+}

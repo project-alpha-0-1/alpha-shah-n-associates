@@ -1,0 +1,33 @@
+dl {
+  display: grid;
+  gap: 1.75rem;
+}
+
+dt {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+app-icon {
+  color: var(--color-accent);
+}
+
+dd {
+  display: grid;
+  justify-items: start;
+  padding-left: 2.125rem;
+  overflow-wrap: anywhere;
+}
+
+address {
+  display: grid;
+  font-style: normal;
+}
+
+a {
+  padding-block: 0.25rem;
+  text-underline-offset: 0.25em;
+}

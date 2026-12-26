@@ -1,0 +1,42 @@
+<header>
+  <div class="container bar">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <img src="images/logo-scales.png" width="419" height="374" alt="" />
+      <span>
+        {{ config.firmName }}
+        <small>{{ config.descriptor }}</small>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-controls="main-nav"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      (click)="toggleMenu()"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+    </button>
+
+    <nav id="main-nav" aria-label="Main" [class.open]="menuOpen()">
+      <ul>
+        @for (item of navItems; track item.path) {
+          <li>
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              (click)="closeMenu()"
+              >{{ item.label }}</a
+            >
+          </li>
+        }
+      </ul>
+      <a class="button button--dark" [href]="phoneHref">
+        <app-icon name="phone" /> {{ config.phones[0] }}
+      </a>
+    </nav>
+  </div>
+</header>
