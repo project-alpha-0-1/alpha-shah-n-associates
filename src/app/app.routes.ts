@@ -12,6 +12,7 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
+    title: 'Property and civil advocates in Bhiwandi',
     data: {
       description:
         'Shah & Associates, advocates in Bhiwandi for civil, property, land revenue and tenancy matters.',
@@ -30,7 +31,10 @@ export const routes: Routes = [
   {
     path: 'practice-areas',
     title: 'Practice areas',
-    data: { description: 'Areas of practice, the matters handled in each, and papers to bring.' },
+    data: {
+      description:
+        'Civil, property, land revenue, tenancy and other matters handled by Shah & Associates in Bhiwandi, and the papers to bring for each.',
+    },
     loadComponent: () =>
       import('./features/practice-areas/practice-areas').then((m) => m.PracticeAreas),
   },
@@ -56,7 +60,10 @@ export const routes: Routes = [
   {
     path: 'contact',
     title: 'Contact',
-    data: { description: 'Office address, phone, email, office hours and enquiry form.' },
+    data: {
+      description:
+        'Address, phone, email and office hours of Shah & Associates, advocates at Kalyan Naka, Bhiwandi.',
+    },
     loadComponent: () => import('./features/contact/contact').then((m) => m.Contact),
   },
   {
@@ -80,6 +87,7 @@ export const routes: Routes = [
   {
     path: 'not-found',
     title: 'Page not found',
+    data: { noIndex: true },
     loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
   },
   { path: '**', redirectTo: 'not-found' },

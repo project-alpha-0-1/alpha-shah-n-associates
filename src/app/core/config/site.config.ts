@@ -1,11 +1,15 @@
 import { InjectionToken } from '@angular/core';
 import { SiteConfig } from '../models/site-config.model';
+import { SITE_URL } from './site-url';
 
 /** Single source of truth for everything specific to the firm. */
 export const siteConfig: SiteConfig = {
+  siteUrl: SITE_URL,
   firmName: 'Shah & Associates',
   descriptor: 'Advocates',
   city: 'Bhiwandi',
+  region: 'Maharashtra',
+  postalCode: '421302',
   advocates: [
     { name: 'Adv. Parag Ashoklal Shah', designation: 'Advocate, High Court' },
     { name: 'Adv. Sonali Parag Shah', designation: 'Advocate' },

@@ -4,9 +4,13 @@ export interface Advocate {
 }
 
 export interface SiteConfig {
+  /** Address of the live site without a trailing slash, or empty until it is known. */
+  readonly siteUrl: string;
   readonly firmName: string;
   readonly descriptor: string;
   readonly city: string;
+  readonly region: string;
+  readonly postalCode: string;
   readonly advocates: readonly Advocate[];
   readonly qualifications: string;
   readonly experience: string;

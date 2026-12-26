@@ -18,6 +18,14 @@ The website of Shah & Associates, advocates in Bhiwandi, built with Angular 22. 
 2. If the firm's name or focus changes, also update the `<title>` in `src/index.html` and the page descriptions in `src/app/app.routes.ts`.
 3. Have the advocate review all legal content in `src/app/core/data`, and the pages in `src/app/features/legal`, including against current Bar Council of India rules.
 4. Set the host's 404 page to `not-found/index.html`.
+5. Set `SITE_URL` in `src/app/core/config/site-url.ts` to the live address. This turns on canonical links and the sitemap. Build with `npm run build`, not `ng build`, or the sitemap is not created.
+
+## Getting found on Google
+
+1. Publish the site with `SITE_URL` set, and check that `/sitemap.xml` opens.
+2. Add the site in [Google Search Console](https://search.google.com/search-console) and verify ownership.
+3. Under Sitemaps, submit `sitemap.xml`. Under URL inspection, request indexing of the home page.
+4. Have the firm confirm that a Google Business Profile is acceptable under Bar Council of India rules. If so, use the same name, address and phone number as the website.
 
 ## Structure
 
